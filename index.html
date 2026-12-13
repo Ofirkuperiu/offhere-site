@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off Here — בקרוב</title>
-<meta name="description" content="Off Here: חבילות נופש ומלונות עם הציונים הטובים ביותר. בקרוב.">
+<title>Off Here: המלונות עם הציונים הכי גבוהים ב-Booking</title>
+<meta name="description" content="ממלאים יעד ותאריכים, ואנחנו פותחים לכם את התוצאות ב-Booking מסודרות לפי ציון האורחים.">
 <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
   (function () {
       var script = document.createElement("script");
@@ -14,26 +14,111 @@
       document.head.appendChild(script);
   })();
 </script>
-<style>
-  :root { color-scheme: light dark; }
-  body {
-    margin: 0; min-height: 100vh; display: grid; place-items: center;
-    font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    background: linear-gradient(160deg, #0b3b8c, #1a73e8 60%, #38bdf8);
-    color: #fff; text-align: center;
-  }
-  main { padding: 2rem; max-width: 36rem; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
-  p { font-size: 1.25rem; line-height: 1.6; margin: .5rem 0; opacity: .92; }
-  small { display: block; margin-top: 2.5rem; font-size: .85rem; opacity: .75; }
-</style>
+<link rel="stylesheet" href="css/site.css">
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
-<main>
-  <h1>✈️ Off Here</h1>
-  <p>המלונות עם הציונים הכי גבוהים, לתאריכים שלכם.</p>
-  <p><strong>בקרוב.</strong></p>
-  <small>האתר עשוי לכלול קישורי שותפים. ייתכן שנקבל עמלה על הזמנות, ללא עלות נוספת עבורכם.</small>
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="logo" href="/">Off Here ✈️</a>
+      <nav aria-label="ראשי"><a href="about.html">מי אנחנו</a><a href="privacy.html">פרטיות</a><a href="accessibility.html">נגישות</a></nav>
+    </header>
+    <h1>המלונות עם הציונים הכי גבוהים ב-Booking, לתאריכים שלכם</h1>
+    <p>ממלאים יעד ותאריכים, ואנחנו פותחים לכם את התוצאות ב-Booking מסודרות לפי ציון האורחים.</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <section class="card" aria-label="חיפוש">
+    <noscript><p>כדי לחפש צריך להפעיל JavaScript בדפדפן.</p></noscript>
+    <div class="errors" id="errors" role="alert" tabindex="-1" hidden>
+      <strong>כמעט שם, חסרים כמה פרטים:</strong>
+      <ul id="error-list"></ul>
+    </div>
+    <form id="search" novalidate>
+      <div class="grid">
+        <label class="f">יעד
+          <input type="text" id="dest" list="destinations" placeholder="לדוגמה: אתונה, רודוס, פראג" autocomplete="off" maxlength="100" required>
+        </label>
+        <label class="f">הגעה <input type="date" id="in" required></label>
+        <label class="f">עזיבה <input type="date" id="out" required></label>
+      </div>
+      <datalist id="destinations">
+        <option value="אתונה"><option value="רודוס"><option value="כרתים"><option value="קפריסין"><option value="לרנקה">
+        <option value="פאפוס"><option value="בודפשט"><option value="פראג"><option value="רומא"><option value="ברצלונה">
+        <option value="פריז"><option value="לונדון"><option value="אמסטרדם"><option value="ברלין"><option value="וינה">
+        <option value="דובאי"><option value="טביליסי"><option value="בטומי"><option value="סלוניקי"><option value="מילאנו">
+      </datalist>
+
+      <div class="grid row2">
+        <label class="f">מבוגרים
+          <select id="adults"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        </label>
+        <label class="f">ילדים
+          <select id="children"><option selected>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+        </label>
+        <fieldset>
+          <legend>ציון מינימלי ב-Booking</legend>
+          <div class="seg">
+            <input type="radio" name="score" id="s8" value="8" checked><label for="s8"><span class="score-badge">8+</span> טוב מאוד</label>
+            <input type="radio" name="score" id="s9" value="9"><label for="s9"><span class="score-badge">9+</span> מעולה</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <fieldset class="ages" id="ages" hidden>
+        <legend>גילאי הילדים (בתאריך החזרה)</legend>
+        <div class="list" id="age-list"></div>
+      </fieldset>
+
+      <div class="actions">
+        <label class="check"><input type="checkbox" id="hotels" checked> רק מלונות (בלי דירות ובתי הארחה)</label>
+        <button class="btn btn-primary btn-search" type="submit">חיפוש</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card result" id="result" aria-labelledby="result-title" hidden>
+    <h2 id="result-title" tabindex="-1">החיפוש מוכן</h2>
+    <p class="summary" id="summary"></p>
+    <ul class="chips" id="chips"></ul>
+    <div class="result-actions">
+      <div class="box">
+        <h3>פתיחה ב-Booking</h3>
+        <p>התוצאות נפתחות בלשונית חדשה, מסודרות לפי "המובילים בחוות הדעת".</p>
+        <a class="btn btn-booking" id="open-booking" target="_blank" rel="sponsored noopener" href="https://www.booking.com/">לתוצאות ב-Booking ←</a>
+      </div>
+      <div class="box">
+        <h3>שליחה לחבר</h3>
+        <textarea id="share-text" readonly aria-label="הודעה לשליחה"></textarea>
+        <div class="copy-row">
+          <button class="btn btn-ghost" type="button" id="copy">העתקת הודעה</button>
+          <span class="status" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    <div class="box row">
+      <div>
+        <h3>מעדיפים חבילה עם טיסה?</h3>
+        <p>חבילות טיסה + מלון מתל אביב ב-Expedia. את התאריכים בוחרים באתר של Expedia.</p>
+      </div>
+      <a class="btn btn-expedia" id="open-expedia" target="_blank" rel="sponsored noopener" href="https://www.expedia.com/Vacation-Packages">חבילות ב-Expedia ←</a>
+    </div>
+  </section>
+
+  <section class="how" aria-label="איך זה עובד">
+    <div><span class="n">1</span><h3>ממלאים פרטים</h3><p>יעד, תאריכים ומי נוסע.</p></div>
+    <div><span class="n">2</span><h3>Booking מסדר לפי ציון</h3><p>רק מקומות עם ציון אורחים גבוה, הטובים ביותר קודם.</p></div>
+    <div><span class="n">3</span><h3>בוחרים ומזמינים</h3><p>ההזמנה נעשית ישירות ב-Booking, באותו מחיר.</p></div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <span>הקישורים באתר הם קישורי שותפים. אם תזמינו דרכם נקבל עמלה, בלי תוספת מחיר עבורכם.</span>
+    <span><a href="about.html">מי אנחנו</a><a href="privacy.html">פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></span>
+  </div>
+</footer>
 </body>
 </html>
