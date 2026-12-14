@@ -98,7 +98,7 @@ textarea { font: inherit; font-size: .92rem; width: 100%; min-height: 6.2rem; re
 .how p { margin: 0; color: var(--muted); font-size: .92rem; }
 
 /* Text pages (about, privacy, accessibility) */
-.prose { max-width: 70ch; }
+.prose > * { max-width: 70ch; }
 .prose h1 { margin: 0 0 1rem; font-size: 1.8rem; }
 .prose h2 { margin: 1.5rem 0 .4rem; font-size: 1.15rem; }
 .prose p, .prose li { color: #334155; }
