@@ -159,3 +159,4 @@ article.card h1 { margin: 0 0 .5rem; font-size: 1.6rem; line-height: 1.25; }
   .count { flex-basis: 100%; min-height: 0; }
   .hotel { align-items: flex-start; }
 }
+#packages-box { margin: 1rem 0; }

@@ -1,4 +1,4 @@
-import { buildIsstaUrl, bookingHotelUrl, matchesFilter } from "./destinations.js";
+import { buildIsstaUrl, bookingHotelUrl, matchesFilter, tripFromQuery } from "./destinations.js";
 import { validateSearch } from "./search.js";
 import { wrapAffiliate } from "./links.js";
 import { AFFILIATE_TEMPLATES } from "./config.js";
@@ -64,5 +64,9 @@ $("f-score").addEventListener("change", applyFilter);
 $("f-reviews").addEventListener("change", applyFilter);
 $("in").min = todayLocal();
 $("out").min = todayLocal();
+const fromQuery = tripFromQuery(new URLSearchParams(location.search));
+$("in").value = fromQuery.checkin;
+$("out").value = fromQuery.checkout;
+$("adults").value = String(fromQuery.adults);
 updateTrip();
 applyFilter();

@@ -1,6 +1,7 @@
 import { buildBookingUrl, wrapAffiliate, buildShareMessage, formatDate, partyText, EXPEDIA_PACKAGES_URL } from "./links.js";
 import { DEFAULTS, parseSearch, toQuery, validateSearch, hasSearch } from "./search.js";
 import { AFFILIATE_TEMPLATES } from "./config.js";
+import { packageSlug, destinationPageUrl } from "./destinations.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("search");
@@ -100,6 +101,12 @@ function showErrors(errors, { focus }) {
 function showResult(s, { focus }) {
   const bookingHref = wrapAffiliate(buildBookingUrl(s), AFFILIATE_TEMPLATES.booking);
   $("open-booking").href = bookingHref;
+  const slug = packageSlug(s.destination);
+  $("packages-box").hidden = slug === null;
+  if (slug) {
+    $("open-packages").href = destinationPageUrl(slug, s);
+    $("packages-note").hidden = s.childAges.length === 0;
+  }
   $("open-expedia").href = wrapAffiliate(EXPEDIA_PACKAGES_URL, AFFILIATE_TEMPLATES.expedia);
 
   const dest = document.createElement("b");

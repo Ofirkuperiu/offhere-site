@@ -45,3 +45,33 @@ test("sort: higher score first, then more reviews, without mutating the input", 
   assert.deepEqual(out.map((x) => [x.score, x.reviews]), [[9.6, 5], [9.1, 400], [9.1, 10], [8.2, 9000]]);
   assert.deepEqual(input.map((x) => x.score), [9.1, 9.6, 9.1, 8.2]);
 });
+
+import { packageSlug, destinationPageUrl, tripFromQuery } from "../js/destinations.js";
+
+test("a typed Hebrew or English destination maps to its package page, ignoring spaces and case", () => {
+  assert.equal(packageSlug("אתונה"), "athens");
+  assert.equal(packageSlug("  רודוס "), "rhodes");
+  assert.equal(packageSlug("Prague"), "prague");
+  assert.equal(packageSlug("לרנקה"), "larnaca");
+  assert.equal(packageSlug("בודפשט"), "budapest");
+});
+test("a destination without a package page maps to null", () => {
+  assert.equal(packageSlug("פריז"), null);
+  assert.equal(packageSlug(""), null);
+  assert.equal(packageSlug("constructor"), null);
+});
+
+test("destination page URL carries the trip so the page opens prefilled", () => {
+  assert.equal(
+    destinationPageUrl("athens", { checkin: "2027-03-02", checkout: "2027-03-05", adults: 3 }),
+    "destinations/athens.html?in=2027-03-02&out=2027-03-05&ad=3",
+  );
+});
+
+test("trip is read back from the page query", () => {
+  assert.deepEqual(tripFromQuery(new URLSearchParams("in=2027-03-02&out=2027-03-05&ad=3")), { checkin: "2027-03-02", checkout: "2027-03-05", adults: 3 });
+});
+test("a malformed or missing query yields empty dates and 2 adults", () => {
+  assert.deepEqual(tripFromQuery(new URLSearchParams("in=garbage&out=2027-13-45&ad=99")), { checkin: "", checkout: "", adults: 2 });
+  assert.deepEqual(tripFromQuery(new URLSearchParams("")), { checkin: "", checkout: "", adults: 2 });
+});
